@@ -11,18 +11,17 @@ struct SegmentTree {
 
     SegmentTree() : n(0), identity(Node()) {}
 
-    explicit SegmentTree(
-        int n_, const Node& x = Node(), const Node& id = Node()) : identity(id) {
+    explicit SegmentTree(int n_, const Node& x = Node(), const Node& id = Node()) : identity(id) {
         init(n_, x);
     }
 
     template <class T>
-    explicit SegmentTree(const std::vector<T>& a, const Node& id = Node()) : identity(id) {
+    explicit SegmentTree(const std::vector <T>& a, const Node& id = Node()) : identity(id) {
         init(a);
     }
 
     template <class T> 
-    void init(const std::vector<T>& a) { 
+    void init(const std::vector <T>& a) { 
         n = a.size(); 
         tree.assign(4 << std::__lg(n), identity); 
         build(1, 0, n, a); 
